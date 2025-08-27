@@ -501,9 +501,9 @@ export const physicsAstroQueries = [
 ];
 
 export async function runPhysicsAstro() {
-  const batchSize = 10;
+  const batchSize = 3;
 
-  for (let i = 30; i < physicsAstroQueries.length; i += batchSize) {
+  for (let i = 30; i < 100; i += batchSize) {
     const batch = physicsAstroQueries.slice(i, i + batchSize);
 
     const promises = batch.map((query, index) => {

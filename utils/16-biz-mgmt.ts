@@ -504,9 +504,10 @@ export const bizMgmtQueries = [
 ];
 
 export async function runBusinessManagement() {
-  for (let i = 0; i < bizMgmtQueries.length; i += 10) {
+  const num = 3;
+  for (let i = 0; i < 100; i += num) {
     // Get a batch of 10 queries using slice
-    const batch = bizMgmtQueries.slice(i, i + 10);
+    const batch = bizMgmtQueries.slice(i, i + num);
 
     // Process all queries in the batch concurrently
     const promises = batch.map((query) =>
@@ -521,8 +522,7 @@ export async function runBusinessManagement() {
     await Promise.all(promises);
 
     console.log(
-      `Processed ${Math.min(i + 10, bizMgmtQueries.length)} of ${bizMgmtQueries.length} queries`,
+      `Processed ${Math.min(i + num, bizMgmtQueries.length)} of ${bizMgmtQueries.length} queries`,
     );
   }
 }
-

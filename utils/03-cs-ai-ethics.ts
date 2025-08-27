@@ -504,9 +504,9 @@ export const aiEthicsQueries = [
 ];
 
 export async function runCsAIEthics() {
-  const batchSize = 10;
+  const batchSize = 5;
 
-  for (let i = 34; i < aiEthicsQueries.length; i += batchSize) {
+  for (let i = 62; i < 100; i += batchSize) {
     const batch = aiEthicsQueries.slice(i, i + batchSize);
 
     const promises = batch.map((query, index) => {

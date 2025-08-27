@@ -506,9 +506,9 @@ export const medHealthQueries = [
   "How to manage halitosis?",
 ];
 export async function runMed() {
-  const batchSize = 10;
+  const batchSize = 3;
 
-  for (let i = 32; i < medHealthQueries.length; i += batchSize) {
+  for (let i = 32; i < 100; i += batchSize) {
     const batch = medHealthQueries.slice(i, i + batchSize);
 
     const promises = batch.map((query, index) => {

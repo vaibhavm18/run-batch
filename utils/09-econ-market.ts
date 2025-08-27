@@ -504,9 +504,10 @@ export const econMarketQueries = [
 ];
 
 export async function runEconomicsMarket() {
-  for (let i = 0; i < econMarketQueries.length; i += 10) {
+  const num = 3;
+  for (let i = 0; i < 100; i += num) {
     // Get a batch of 10 queries using slice
-    const batch = econMarketQueries.slice(i, i + 10);
+    const batch = econMarketQueries.slice(i, i + num);
 
     // Process all queries in the batch concurrently
     const promises = batch.map((query) =>
@@ -521,7 +522,7 @@ export async function runEconomicsMarket() {
     await Promise.all(promises);
 
     console.log(
-      `Processed ${Math.min(i + 10, econMarketQueries.length)} of ${econMarketQueries.length} queries`,
+      `Processed ${Math.min(i + num, econMarketQueries.length)} of ${econMarketQueries.length} queries`,
     );
   }
 }

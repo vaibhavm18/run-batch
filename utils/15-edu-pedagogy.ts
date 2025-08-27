@@ -504,9 +504,10 @@ export const eduPedagogyQueries = [
 ];
 
 export async function runEducationPedagogy() {
-  for (let i = 0; i < eduPedagogyQueries.length; i += 10) {
+  const num = 3;
+  for (let i = 0; i < 100; i += num) {
     // Get a batch of 10 queries using slice
-    const batch = eduPedagogyQueries.slice(i, i + 10);
+    const batch = eduPedagogyQueries.slice(i, i + num);
 
     // Process all queries in the batch concurrently
     const promises = batch.map((query) =>
@@ -521,8 +522,7 @@ export async function runEducationPedagogy() {
     await Promise.all(promises);
 
     console.log(
-      `Processed ${Math.min(i + 10, eduPedagogyQueries.length)} of ${eduPedagogyQueries.length} queries`,
+      `Processed ${Math.min(i + num, eduPedagogyQueries.length)} of ${eduPedagogyQueries.length} queries`,
     );
   }
 }
-

@@ -505,7 +505,7 @@ export const climateEnvQueries = [
 export async function runClimate() {
   const batchSize = 10;
 
-  for (let i = 130; i < climateEnvQueries.length; i += batchSize) {
+  for (let i = 140; i < climateEnvQueries.length; i += batchSize) {
     const batch = climateEnvQueries.slice(i, i + batchSize);
 
     const promises = batch.map((query, index) => {

@@ -1,3 +1,4 @@
+import { calculateSites } from "./source";
 import { runClimate } from "./utils/01-climate-env";
 import { runMed } from "./utils/02-med-health";
 import { runCsAIEthics } from "./utils/03-cs-ai-ethics";
@@ -22,41 +23,48 @@ import { runGlobalDevelopmentIntlRel } from "./utils/20-global-dev-intl-rel";
 // }
 
 async function main() {
+  await calculateSites();
+
+  // runPoliticalSciencePolicy();
+  // runSocioDemographics();
   // Batch 1: Science & Technology
-  await Promise.all([
-    runChemistry(),
-    runClimate(),
-    runCsAIEthics(),
-    runMed(),
-    runPhysicsAstro(),
-  ]);
-
-  // Batch 2: Ethics & Business
-  await Promise.all([
-    runBiomedicalEthics(),
-    runBusinessManagement(),
-    runEconomicsMarket(),
-    runEducationPedagogy(),
-    runEngineeringTechnology(),
-  ]);
-
-  // Batch 3: Global & Social Sciences
-  await Promise.all([
-    runGlobalDevelopmentIntlRel(),
-    runHistoricalAnalysis(),
-    runLinguisticsLanguage(),
-    runLegalCaseLaw(),
-    runLiteratureCulture(),
-  ]);
-
-  // Batch 4: Policy & Psychology
-  await Promise.all([
-    runPhilosophyEthics(),
-    runPoliticalSciencePolicy(),
-    runPrivacyTechPolicy(),
-    runPsychologyBehavioral(),
-    runSocioDemographics(),
-  ]);
+  // await Promise.all([
+  //   runChemistry(),
+  // runMed();
+  // runCsAIEthics();
+  // runPhysicsAstro();
+  //   runClimate(),
+  // ]);
+  //
+  // // Batch 2: Ethics & Business
+  // await Promise.all([
+  // runBiomedicalEthics();
+  // runBusinessManagement();
+  // runEconomicsMarket();
+  //
+  // runEducationPedagogy();
+  // runEngineeringTechnology();
+  // ]);
+  //
+  // // Batch 3: Global & Social Sciences
+  // await Promise.all([
+  //   runLinguisticsLanguage(),
+  //   runLegalCaseLaw(),
+  //
+  //
+  // runLiteratureCulture();
+  // runPhilosophyEthics();
+  // runGlobalDevelopmentIntlRel();
+  // runHistoricalAnalysis();
+  // ]);
+  //
+  // // Batch 4: Policy & Psychology
+  // await Promise.all([
+  // runPhilosophyEthics();
+  //
+  // runPrivacyTechPolicy();
+  // runPsychologyBehavioral();
+  // ]);
 }
 main()
   .then((v) => {
